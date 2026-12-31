@@ -155,6 +155,28 @@ body[data-scene="5"].letter-open #veil{background:linear-gradient(180deg,#061225
 #lake-glow{position:fixed;inset:70% 0 0;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .42s ease;background:radial-gradient(ellipse at var(--glow-x,50%) 0%,var(--glow-color,#cfddff) 0%,transparent 55%);mask-image:linear-gradient(#0009,transparent 85%);filter:blur(18px)}
 @media(max-height:580px){#midnight{margin-top:13px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){#world::after{animation:none}#lake-glow{display:none}}
+
+/* Floating paper sky lantern — warm light contrasting with the winter sky. */
+.lantern-button{width:clamp(132px,22vw,205px);height:clamp(182px,32vh,260px);margin:22px 0 30px;overflow:visible;filter:none;cursor:pointer;perspective:700px}
+.lantern-button:focus-visible{outline:2px solid #fff0cc;border-radius:28px}
+.lantern-flight{display:block;position:absolute;inset:0;will-change:transform,opacity;transform-origin:50% 60%}
+.sky-lantern{position:absolute;inset:0;display:block;animation:lanternDrift 4.8s ease-in-out infinite alternate;transform-origin:50% 20%}
+.lantern-halo{position:absolute;inset:-45% -65%;background:radial-gradient(ellipse,#ffc98446 0%,#ffb76c1b 32%,#efd1ff0b 53%,transparent 72%);filter:blur(12px);animation:lanternPulse 2.6s ease-in-out infinite alternate}
+.lantern-paper{position:absolute;inset:0 0 10%;border-radius:44% 44% 24% 24% / 20% 20% 11% 11%;overflow:hidden;border:1px solid #ffdec9a8;background:radial-gradient(ellipse at 50% 90%,#fff2b9 0%,#ffd192 18%,#ec9b72 42%,#bd6266 72%,#59394e 100%);box-shadow:0 0 36px #ffbd7e54,inset 14px 0 24px #67435e6b,inset -14px 0 25px #78435e66,inset 0 3px 13px #fff2d5a0;transform:rotateY(-8deg)}
+.lantern-paper::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#703f4810 4px 5px),linear-gradient(115deg,#ffffff30,transparent 35%,#7b42502a 75%);mix-blend-mode:multiply}
+.lantern-paper::after{content:"";position:absolute;left:7%;right:7%;top:12%;height:8%;border-top:1px solid #ffddd06b;border-radius:50%}
+.lantern-rib{position:absolute;top:-3%;bottom:-2%;width:22%;border-left:1px solid #955c4b64;border-radius:48%;box-shadow:-3px 0 5px #92634c16}
+.rib-a{left:9%;transform:rotate(-3deg)}.rib-b{left:32%;transform:rotate(-1deg)}.rib-c{right:25%;transform:scaleX(-1)}.rib-d{right:3%;transform:scaleX(-1) rotate(-3deg)}
+.lantern-year{position:absolute;left:0;right:0;top:45%;color:#805229;font:400 clamp(26px,5vw,46px) MagicSerif,Georgia,serif;letter-spacing:.07em;text-shadow:0 1px 1px #fff1d0;opacity:.85}
+.lantern-rim{position:absolute;left:13%;right:13%;bottom:5%;height:11%;border-radius:50%;background:radial-gradient(ellipse,#fff0be 2%,#ec9654 35%,#7a4b43 65%,#3b2a37 96%);border:2px solid #f7b768;box-shadow:0 0 20px #ffc481b0;transform:rotate(-1deg)}
+.lantern-flame{position:absolute;left:43%;bottom:23%;width:18%;height:120%;border-radius:60% 45% 50% 50%;background:linear-gradient(#fffef0,#ffe29b 65%,#ec8448);filter:blur(1px);box-shadow:0 0 18px #fff0b5;animation:flameFlicker .65s ease-in-out infinite alternate}
+.lantern-embers{position:absolute;inset:0;pointer-events:none}.lantern-embers i{position:absolute;bottom:5%;left:50%;height:3px;width:3px;border-radius:50%;background:#ffe8b8;box-shadow:0 0 8px 2px #f4c27f;animation:emberRise 3s linear infinite}.lantern-embers i:nth-child(2){left:23%;animation-delay:-.8s}.lantern-embers i:nth-child(3){left:73%;animation-delay:-1.7s}.lantern-embers i:nth-child(4){left:39%;animation-delay:-2.1s}.lantern-embers i:nth-child(5){left:60%;animation-delay:-1.2s}
+@keyframes lanternDrift{from{transform:translateY(4px) rotate(-3deg)}to{transform:translateY(-13px) rotate(3deg)}}
+@keyframes lanternPulse{to{opacity:.65;transform:scale(1.14)}}@keyframes flameFlicker{to{transform:scale(.82,.91) rotate(8deg);opacity:.8}}@keyframes emberRise{0%{transform:translate(0,0);opacity:0}18%{opacity:.85}100%{transform:translate(35px,-270px);opacity:0}}
+.lantern-button.opened{transform:none}.lantern-button.opened .lantern-flight{animation:lanternLaunch 2.65s cubic-bezier(.36,.05,.31,1) both}.lantern-button.opened .sky-lantern{animation:none}
+@keyframes lanternLaunch{0%{transform:translate(0,0) scale(1);opacity:1}40%{transform:translate(16px,-130px) scale(.83);opacity:1}82%{opacity:.85}100%{transform:translate(42px,-57vh) scale(.14);opacity:0}}
+@media(max-height:640px){.lantern-button{height:152px;width:116px;margin:12px 0 15px}}
+@media(prefers-reduced-motion:reduce){.sky-lantern,.lantern-halo,.lantern-flame,.lantern-embers i{animation:none}.lantern-button.opened .lantern-flight{animation:none;opacity:.25}}
 </style></head><body data-scene="0">
 <div id="world" aria-hidden="true"><div id="land"></div><div id="veil"></div></div><div id="lake-glow" aria-hidden="true"></div><canvas id="stars" aria-hidden="true"></canvas><canvas id="meteors" aria-hidden="true"></canvas><canvas id="snow" aria-hidden="true"></canvas><canvas id="effects" aria-hidden="true"></canvas><div id="flash" aria-hidden="true"></div>
 <div id="app">
@@ -173,12 +195,17 @@ body[data-scene="5"].letter-open #veil{background:linear-gradient(180deg,#061225
 <p class="lead enter">Giữ lại những điều đẹp đẽ, rồi bước tiếp.</p>
 <button class="primary action enter" id="farewell">Tạm biệt 2026 <span class="arrow">→</span></button>
 </section>
-<section class="scene" id="s2" aria-label="Mở cánh cửa năm mới" inert>
-<div class="eyebrow enter">A NEW BEGINNING</div><h2 class="enter">Phía bên kia <em>là năm mới.</em></h2>
-<button class="portal enter" id="portal" aria-label="Mở cánh cửa ánh sáng">
-<span class="portal-aura" aria-hidden="true"></span><span class="portal-frame" aria-hidden="true"></span><span class="portal-light" aria-hidden="true"></span><span class="portal-panel left" aria-hidden="true"></span><span class="portal-panel right" aria-hidden="true"></span><span class="portal-handle left" aria-hidden="true"></span><span class="portal-handle right" aria-hidden="true"></span>
-</button>
-<p class="lead enter" id="portal-caption">Chạm để mở cánh cửa.</p>
+<section class="scene" id="s2" aria-label="Thả đèn trời" inert>
+<div class="eyebrow enter">A NEW BEGINNING</div><h2 class="enter">Gửi một điều ước <em>lên trời.</em></h2>
+<button class="portal lantern-button enter" id="portal" aria-label="Thả đèn trời">
+<span class="lantern-flight" aria-hidden="true">
+<span class="sky-lantern">
+<span class="lantern-halo"></span>
+<span class="lantern-paper"><span class="lantern-rib rib-a"></span><span class="lantern-rib rib-b"></span><span class="lantern-rib rib-c"></span><span class="lantern-rib rib-d"></span><span class="lantern-year">2027</span></span>
+<span class="lantern-rim"><span class="lantern-flame"></span></span>
+<span class="lantern-embers"><i></i><i></i><i></i><i></i><i></i></span>
+</span></span></button>
+<p class="lead enter" id="portal-caption">Chạm vào đèn để gửi điều ước.</p>
 </section>
 <section class="scene" id="s3" aria-label="Đếm ngược tự động" inert>
 <div id="clock-orb" class="enter"><div class="clock-ring"></div><span class="clock-value" id="countdown">5</span></div>
@@ -204,8 +231,13 @@ let current=0,lock=false,token=0,sound=false,soundChosen=false,leavingYear=false
 const scenes=$$('.scene'),music=$('music');
 function midnight(){const ms=Date.parse('2027-01-01T00:00:00+07:00')-Date.now();if(ms<=0){$('midnight-label').textContent='✦';$('midnight-time').textContent='Chào 2027!';return}const secs=Math.ceil(ms/1000),days=Math.floor(secs/86400),hours=Math.floor(secs/3600)%24,mins=Math.floor(secs/60)%60;const pad=n=>String(n).padStart(2,'0');$('midnight-label').textContent='Còn đến 2027:';$('midnight-time').textContent=(days?days+' ngày · ':'')+pad(hours)+':'+pad(mins)+':'+pad(secs%60)}
 midnight();setInterval(midnight,1000);
-function sceneVolume(){return current===4?.48:current===3?.39:current===5?.27:.34}
-function setSound(v){sound=v;$('sound').classList.toggle('on',v);$('sound').textContent=v?'♫':'♪';$('sound').setAttribute('aria-label',v?'Tắt nhạc':'Bật nhạc');if(v){music.volume=sceneVolume();music.play().catch(()=>{sound=false;$('sound').textContent='♪';$('sound').classList.remove('on');$('sound').setAttribute('aria-label','Bật nhạc')})}else music.pause()}
+
+let fxCtx=null,fxBuffer=null,fxMaster=null,fxLast=-1,fxDuckUntil=0;
+function initFX(){try{if(!fxCtx){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;fxCtx=new Ctx();fxMaster=fxCtx.createGain();fxMaster.gain.value=.58;const comp=fxCtx.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=5;fxMaster.connect(comp);comp.connect(fxCtx.destination);const n=Math.floor(fxCtx.sampleRate*1.5);fxBuffer=fxCtx.createBuffer(1,n,fxCtx.sampleRate);const data=fxBuffer.getChannelData(0);let low=0;for(let i=0;i<n;i++){const t=i/fxCtx.sampleRate,noise=Math.random()*2-1;low=.94*low+.06*noise;const boom=(low*2.3+noise*.15)*Math.exp(-t*6.8);const crack=noise*Math.exp(-t*42)*.45;const tail=(Math.random()<.014?noise*.40:noise*.025)*Math.exp(-t*2.5);data[i]=(boom+crack+tail)*Math.min(1,t/.003)}}if(fxCtx.state==='suspended')fxCtx.resume().catch(()=>{});fxMaster.gain.setTargetAtTime(.58,fxCtx.currentTime,.025)}catch{}}
+function fireworksSound(x,scale){if(!sound||!fxCtx||fxCtx.state!=='running'||!fxBuffer)return;const t=fxCtx.currentTime;if(t-fxLast<.075)return;fxLast=t;fxDuckUntil=performance.now()+420;try{const src=fxCtx.createBufferSource(),g=fxCtx.createGain(),f=fxCtx.createBiquadFilter();src.buffer=fxBuffer;src.playbackRate.value=rand(.82,1.12);f.type='lowpass';f.frequency.value=rand(900,2100);g.gain.value=clamp(scale*.52,.24,.60)*(current===5?.60:1);src.connect(f);f.connect(g);if(fxCtx.createStereoPanner){const pan=fxCtx.createStereoPanner();pan.pan.value=clamp((x/w-.5)*1.3,-.7,.7);g.connect(pan);pan.connect(fxMaster)}else g.connect(fxMaster);src.start(t)}catch{}}
+
+function sceneVolume(){const base=current===4?.40:current===3?.39:current===5?.27:.34;return performance.now()<fxDuckUntil?base*.75:base}
+function setSound(v){sound=v;$('sound').classList.toggle('on',v);$('sound').textContent=v?'♫':'♪';$('sound').setAttribute('aria-label',v?'Tắt nhạc':'Bật nhạc');if(v){initFX();music.volume=sceneVolume();music.play().catch(()=>{sound=false;$('sound').textContent='♪';$('sound').classList.remove('on');$('sound').setAttribute('aria-label','Bật nhạc')})}else{music.pause();if(fxMaster)fxMaster.gain.setTargetAtTime(0,fxCtx.currentTime,.02)}}
 $('sound').onclick=()=>{soundChosen=true;setSound(!sound)};$('fullscreen').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p?.catch(()=>{})}catch{}};document.addEventListener('fullscreenchange',()=>{$('fullscreen').setAttribute('aria-label',document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình')});
 function go(i){if(lock||i===current||i<0||i>=scenes.length)return;lock=true;const t=++token,old=scenes[current],next=scenes[i];old.classList.add('leaving');old.classList.remove('active');old.inert=true;current=i;document.body.dataset.scene=i;next.inert=false;next.classList.add('active');setTimeout(()=>{old.classList.remove('leaving');lock=false},reduced?120:740);
  if(i===3)setTimeout(()=>{if(t===token)startCountdown(t)},900);
@@ -214,7 +246,7 @@ function go(i){if(lock||i===current||i<0||i>=scenes.length)return;lock=true;cons
 }
 $('start').onclick=()=>{if(!soundChosen)setSound(true);go(1)};
 $('farewell').onclick=()=>{if(leavingYear||current!==1||lock)return;leavingYear=true;$('farewell').disabled=true;$('old-year').classList.add('fading');const b=$('old-year').getBoundingClientRect();for(let i=0;i<5;i++)sparkle(b.left+b.width*(i+.5)/5,b.top+b.height*.45,i%2?'#f9cbe4':'#c4dfff',30);setTimeout(()=>go(2),reduced?230:1150)};
-$('portal').onclick=()=>{if(portalOpen||current!==2||lock)return;portalOpen=true;$('portal').disabled=true;$('portal').classList.add('opened');$('portal-caption').textContent='';const b=$('portal').getBoundingClientRect();sparkle(b.left+b.width*.5,b.top+b.height*.5,'#d8ddff',64);setTimeout(()=>{$('flash').style.opacity=reduced?'.12':'.92';setTimeout(()=>{$('flash').style.opacity='0';go(3)},360)},reduced?200:1300)};
+$('portal').onclick=()=>{if(portalOpen||current!==2||lock)return;portalOpen=true;$('portal').disabled=true;$('portal').classList.add('opened');$('portal-caption').textContent='Điều ước đã được gửi đi ✨';const b=$('portal').getBoundingClientRect();sparkle(b.left+b.width*.5,b.top+b.height*.84,'#ffe1ac',40);if(!reduced){for(let i=1;i<=5;i++)setTimeout(()=>{if(current===2)sparkle(b.left+b.width*.5+i*6,Math.max(35,b.top+b.height*.55-i*h*.085),'#ffd6a3',9)},i*370)}setTimeout(()=>{$('flash').style.opacity=reduced?'.12':'.78';setTimeout(()=>{$('flash').style.opacity='0';go(3)},360)},reduced?300:2420)};
 function startCountdown(t){let n=5;function tick(){if(t!==token||current!==3)return;if(n<=0){$('flash').style.opacity=reduced?'.15':'1';setTimeout(()=>{$('flash').style.opacity='0';go(4)},350);return}$('countdown').textContent=n--;$('countdown').classList.remove('tick');void $('countdown').offsetWidth;$('countdown').classList.add('tick');setTimeout(tick,1000)}tick()}
 $('letter-next').onclick=()=>go(5);
 $('envelope').onclick=()=>{if(letterOpen||current!==5||lock)return;letterOpen=true;document.body.classList.add('letter-open');$('letter-intro').classList.add('unfolding');$('envelope').classList.add('opened');const b=$('envelope').getBoundingClientRect();sparkle(b.left+b.width/2,b.top,'#f7c8e4',80,true);beginLetterShow(token);setTimeout(()=>{$('letter-intro').classList.add('departing')},1050);setTimeout(()=>{$('letter-intro').classList.add('hidden');$('letter-card').classList.remove('hidden');$('restart').classList.remove('hidden');$('restart').focus()},1550)};
@@ -233,6 +265,7 @@ function sparkle(x,y,color,n=45,hearts=false){for(let i=0;i<n;i++){const a=rand(
 function shoot(){comets.push({x:rand(-80,w*.64),y:rand(-40,h*.30),vx:rand(280,490),vy:rand(95,175),life:rand(1.1,1.7),max:1.7,color:Math.random()<.3?'#ffd5ed':'#d6e9ff',len:rand(100,180)})}
 function launch(x,y,col,type=0,scale=1){if(reduced){burstFirework(x,y,col,type,.55);return}rockets.push({x:w*.5+rand(-w*.23,w*.23),y:h+rand(5,90),tx:x,ty:y,t:0,life:rand(.65,1.04),col,type,scale});}
 function burstFirework(x,y,col,type=0,scale=1){
+ fireworksSound(x,scale);
  const base=Math.min(w,h)*rand(.44,.62)*scale, count=reduced?36:Math.floor((w<600?132:210)*scale), phase=rand(0,TAU);
  flashes.push({x,y,r:base*.24,life:.34,max:.34,col});
  if(!reduced){const g=$('lake-glow');g.style.setProperty('--glow-x',(100*x/w)+'%');g.style.setProperty('--glow-color',col+'80');g.style.opacity='.42';clearTimeout(glowTimer);glowTimer=setTimeout(()=>{g.style.opacity='0'},220)}
